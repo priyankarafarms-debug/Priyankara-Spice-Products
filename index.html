@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,10 +9,28 @@
   <title>Priyankara Spice Products | Anuradhapura</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@500;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- FULL-SCREEN POPUP NOTICE BANNER -->
+  <div id="orderNoticeModal" class="notice-overlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+    <div class="notice-card">
+      <button type="button" class="notice-close-x" id="closeNoticeX" aria-label="Close notice">✕</button>
+      <div class="notice-badge">විශේෂ දැනුම්දීමයි · NOTICE</div>
+      <div class="notice-icon">🥚</div>
+      <h2 id="noticeTitle" class="notice-sinhala-text">
+        මේ වන විට ඇනවුම් පිරී ඇති බැවින්<br>
+        <span>2027 ජනවාරි මාසයේ සිට</span><br>
+        නව ඇනවුම් බාරගැනේ
+      </h2>
+      <p class="notice-subtext">Orders are currently full. New orders will be accepted starting January 2027.</p>
+      <button type="button" class="button notice-skip-btn" id="skipNoticeBtn">
+        Skip / වෙබ් අඩවිය බලන්න <span>→</span>
+      </button>
+    </div>
+  </div>
+
   <!-- QUICK CUSTOMIZATION: replace the image URLs in this file with your own logo, hero and product image links. -->
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Priyankara Spice Products home">
@@ -150,6 +169,31 @@
       toggle.textContent = '☰';
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Popup Notice Logic
+    const noticeModal = document.getElementById('orderNoticeModal');
+    const skipNoticeBtn = document.getElementById('skipNoticeBtn');
+    const closeNoticeX = document.getElementById('closeNoticeX');
+
+    function closeNotice() {
+      noticeModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    if (noticeModal) {
+      document.body.style.overflow = 'hidden';
+      skipNoticeBtn.addEventListener('click', closeNotice);
+      closeNoticeX.addEventListener('click', closeNotice);
+      noticeModal.addEventListener('click', (e) => {
+        if (e.target === noticeModal) closeNotice();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !noticeModal.classList.contains('hidden')) {
+          closeNotice();
+        }
+      });
+    }
   </script>
 </body>
 </html>
+```
